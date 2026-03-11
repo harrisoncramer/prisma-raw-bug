@@ -1,0 +1,27 @@
+datasource db {
+  provider = "postgresql"
+}
+
+generator client {
+  provider        = "prisma-client-js"
+  output          = "../dist"
+  previewFeatures = ["partialIndexes"]
+}
+
+enum TaskStatus {
+  submitted
+  in_progress
+  completed
+  failed
+}
+
+model Task {
+  id         String     @id @default(uuid()) @db.Uuid
+  parent_id  String     @db.Uuid
+  status     TaskStatus @default(submitted)
+  created_at DateTime   @default(now()) @db.Timestamptz(6)
+
+  @@unique([parent_id], map: "task_parent_active_unique", where: raw("status IN ('submitted', 'in_progress')"))
+  @@index([parent_id])
+  @@map("task")
+}

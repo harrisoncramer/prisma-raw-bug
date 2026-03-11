@@ -1,0 +1,11 @@
+services:
+  db:
+    image: postgres:16
+    ports:
+      - "5555:5432"
+    environment:
+      POSTGRES_USER: prisma
+      POSTGRES_PASSWORD: prisma
+      POSTGRES_DB: prisma_bug
+    tmpfs:
+      - /var/lib/postgresql/data

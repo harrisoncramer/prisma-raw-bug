@@ -1,0 +1,13 @@
+{
+  "name": "prisma-partial-index-bug-repro",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Reproduction: @@unique with where: raw() using IN on enums causes infinite migration drift",
+  "dependencies": {
+    "prisma": "^7.5.0",
+    "@prisma/client": "^7.5.0"
+  },
+  "devDependencies": {
+    "tsx": "^4.19.4"
+  }
+}
